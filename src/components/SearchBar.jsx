@@ -1,19 +1,18 @@
 import { useState } from "react"
 
-import { searchMovies } from "../services/api"
+import { useNavigate } from "react-router-dom"
 
 function SearchBar() {
 
   const [query, setQuery] = useState("")
-  const [movies, setMovies] = useState([])
 
-  const handleSearch = async () => {
+  const navigate = useNavigate()
+
+  const handleSearch = () => {
 
     if (!query) return
 
-    const results = await searchMovies(query)
-
-    setMovies(results || [])
+    navigate(`/search/${query}`)
 
   }
 
@@ -27,38 +26,25 @@ function SearchBar() {
           type="text"
           placeholder="Search movies worldwide..."
           value={query}
+
           onChange={(e) =>
             setQuery(e.target.value)
           }
+
+          onKeyDown={(e) => {
+
+            if (e.key === "Enter") {
+
+              handleSearch()
+
+            }
+
+          }}
         />
 
         <button onClick={handleSearch}>
           Search
         </button>
-
-      </div>
-
-      <div className="movie-results">
-
-        {movies.map((movie) => (
-
-          <div
-            className="movie-card"
-            key={movie.imdbID}
-          >
-
-            <img
-              src={movie.Poster}
-              alt=""
-            />
-
-            <h3>{movie.Title}</h3>
-
-            <p>{movie.Year}</p>
-
-          </div>
-
-        ))}
 
       </div>
 

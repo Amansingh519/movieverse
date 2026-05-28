@@ -1,0 +1,35 @@
+.dark-toggle{
+
+  width:55px;
+
+  height:55px;
+
+  border:none;
+
+  border-radius:50%;
+
+  font-size:24px;
+
+  cursor:pointer;
+
+  background:#1f2937;
+
+  color:white;
+
+  transition:0.3s;
+
+}
+
+.dark-toggle:hover{
+
+  transform:scale(1.1);
+
+}
+
+.light-mode{
+
+  background:#f3f4f6 !important;
+
+  color:black !important;
+
+}

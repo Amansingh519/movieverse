@@ -1,32 +1,66 @@
 import "./App.css"
 
+import {
+
+  Routes,
+  Route
+
+} from "react-router-dom"
+
 import Navbar from "./components/Navbar"
 
 import Hero from "./components/Hero"
 
-import SearchBar from "./components/SearchBar"
-
-import TrendingSlider from "./components/TrendingSlider"
+import Categories from "./components/Categories"
 
 import Auth from "./components/Auth"
 
-function App() {
+import SearchPage from "./pages/SearchPage"
+
+import MovieDetails from "./pages/MovieDetails"
+
+function Home() {
 
   return (
 
-    <div className="app">
+    <>
 
       <Navbar />
 
       <Hero />
 
-    
-
-      <TrendingSlider />
+      <Categories />
 
       <Auth />
 
-    </div>
+    </>
+
+  )
+
+}
+
+function App() {
+
+  return (
+
+    <Routes>
+
+      <Route
+        path="/"
+        element={<Home />}
+      />
+
+      <Route
+        path="/search/:query"
+        element={<SearchPage />}
+      />
+
+      <Route
+        path="/movie/:imdbID"
+        element={<MovieDetails />}
+      />
+
+    </Routes>
 
   )
 
